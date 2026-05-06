@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BILAL | Elite Digital Architect</title>
+    <!-- Premium Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;700&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #050505;
+            --surface-color: #0e0e0e;
+            --neon-cyan: #00ffcc;
+            --neon-purple: #bd00ff;
+            --text-main: #ffffff;
+            --text-muted: #888888;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: crosshair; /* Hacker style cursor */
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Space Grotesk', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        /* Abstract Background Grid */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -2;
+        }
+
+        /* Glowing Orbs */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: -1;
+            opacity: 0.4;
+            animation: float 15s infinite alternate ease-in-out;
+        }
+        .orb-1 { top: -10%; left: -10%; width: 50vw; height: 50vw; background: var(--neon-purple); }
+        .orb-2 { bottom: -10%; right: -10%; width: 40vw; height: 40vw; background: var(--neon-cyan); }
+
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(100px, 100px); }
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        /* Profile DP Area */
+        .dp-frame {
+            width: 180px; height: 180px;
+            border-radius: 50%;
+            padding: 4px;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+            position: relative;
+            margin-bottom: 30px;
+            box-shadow: 0 0 40px rgba(0, 255, 204, 0.2);
+        }
+        .dp-image {
+            width: 100%; height: 100%;
+            border-radius: 50%;
+            background: #111 url('https://via.placeholder.com/180') center/cover; /* APNI DP YAHA LAGAYEIN */
+            display: flex; justify-content: center; align-items: center;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        /* Glitch Name Effect */
+        .glitch-wrapper {
+            position: relative;
+        }
+        .glitch-name {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: clamp(4rem, 10vw, 7rem);
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            position: relative;
+            text-shadow: 0 0 20px rgba(255,255,255,0.2);
+        }
+
+        /* Dynamic Typing Text */
+        .typing-container {
+            font-size: 1.2rem;
+            color: var(--neon-cyan);
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+            height: 30px;
+        }
+
+        /* Sections General */
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 100px 20px;
+        }
+
+        .section-header {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 3rem;
+            text-transform: uppercase;
+            margin-bottom: 50px;
+            display: inline-block;
+            border-bottom: 2px solid var(--neon-purple);
+            padding-bottom: 10px;
+        }
+
+        /* Intro Box */
+        .intro-box {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 40px;
+            border-radius: 20px;
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            backdrop-filter: blur(10px);
+            border-left: 5px solid var(--neon-cyan);
+        }
+
+        /* PRO EFFECT: Mouse Tracking Cards (Replaced Progress Bars) */
+        .capabilities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .glow-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 40px 30px;
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .glow-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Javascript will control this glowing background */
+        .glow-card::before {
+            content: "";
+            position: absolute;
+            top: var(--mouse-y, -100%);
+            left: var(--mouse-x, -100%);
+            transform: translate(-50%, -50%);
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0, 255, 204, 0.15), transparent 40%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .glow-card:hover::before { opacity: 1; }
+
+        .card-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .glow-card h3 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.8rem;
+            color: var(--text-main);
+            margin-bottom: 15px;
+        }
+
+        .glow-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .icon-box {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        /* Action Center & Terminal Warning */
+        .action-center {
+            text-align: center;
+            padding: 100px 20px;
+            background: linear-gradient(to top, #000, transparent);
+        }
+
+        .whatsapp-btn {
+            position: relative;
+            display: inline-block;
+            padding: 20px 60px;
+            font-size: 1.5rem;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            color: #000;
+            background: var(--neon-cyan);
+            text-decoration: none;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: 0.4s;
+            box-shadow: 0 0 20px rgba(0, 255, 204, 0.4);
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .whatsapp-btn::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 0%; height: 100%;
+            background: #fff;
+            transition: 0.4s;
+            z-index: -1;
+        }
+
+        .whatsapp-btn:hover::before { width: 100%; }
+        .whatsapp-btn:hover { box-shadow: 0 0 40px rgba(0, 255, 204, 0.8); transform: scale(1.05); }
+
+        /* Hacker Terminal Warning */
+        .terminal-warning {
+            margin-top: 60px;
+            background: #0a0a0a;
+            border: 1px solid #333;
+            border-top: 25px solid #222;
+            border-radius: 8px;
+            max-width: 700px;
+            margin-left: auto; margin-right: auto;
+            text-align: left;
+            position: relative;
+            padding: 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+        }
+
+        .terminal-warning::before {
+            content: "🔴 🟡 🟢 terminal@bilal-sys: ~";
+            position: absolute;
+            top: -20px; left: 10px;
+            font-size: 0.8rem;
+            color: #888;
+            font-family: monospace;
+        }
+
+        .terminal-text {
+            font-family: monospace;
+            color: #ff3333;
+            font-size: 1rem;
+        }
+        .terminal-text span {
+            color: var(--neon-cyan);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            font-family: monospace;
+            color: #444;
+            border-top: 1px solid #111;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="dp-frame">
+            <div class="dp-image">Upload DP</div>
+        </div>
+        
+        <div class="glitch-wrapper">
+            <h1 class="glitch-name">BILAL</h1>
+        </div>
+
+        <div class="typing-container" id="typewriter"></div>
+    </section>
+
+    <!-- INTRO SECTION -->
+    <section class="section-container">
+        <div class="intro-box">
+            <strong style="color: var(--text-main); font-size: 1.5rem;">Initialize Sequence...</strong><br><br>
+            I am Bilal, an 11th-grade science scholar operating at the intersection of logical science and digital architecture. I don't just write code; I engineer scalable, high-performance web ecosystems. My approach bridges deep analytical thinking with cutting-edge visual aesthetics, creating digital experiences that are lightyears ahead of standard design.
+        </div>
+    </section>
+
+    <!-- PRO EFFECT SECTION (Replaced Progress Bars) -->
+    <section class="section-container">
+        <h2 class="section-header">Strategic Capabilities</h2>
+        
+        <div class="capabilities-grid" id="cards-wrapper">
+            <!-- Card 1 -->
+            <div class="glow-card">
+                <div class="card-content">
+                    <div class="icon-box">🧠</div>
+                    <h3>Neural UI/UX</h3>
+                    <p>Crafting user interfaces that anticipate user behavior. Moving beyond static pages to build dynamic, liquid environments that react to human touch instantly.</p>
+                </div>
+            </div>
+            <!-- Card 2 -->
+            <div class="glow-card">
+                <div class="card-content">
+                    <div class="icon-box">⚡</div>
+                    <h3>Quantum Architecture</h3>
+                    <p>Structuring robust frontend and backend logics. Writing ultra-clean, minified code that ensures lightning-fast load times and zero-latency performance.</p>
+                </div>
+            </div>
+            <!-- Card 3 -->
+            <div class="glow-card">
+                <div class="card-content">
+                    <div class="icon-box">🧬</div>
+                    <h3>Scientific Logic</h3>
+                    <p>Fusing 11th-grade analytical science principles with programming. Applying strict testing, mathematical precision, and problem-solving methodologies to complex bugs.</p>
+                </div>
+            </div>
+            <!-- Card 4 -->
+            <div class="glow-card">
+                <div class="card-content">
+                    <div class="icon-box">🌌</div>
+                    <h3>Cyber Aesthetics</h3>
+                    <p>Designing with the future in mind. Utilizing deep dark themes, glassmorphism, neon glows, and 3D space concepts to make websites look like cinematic masterpieces.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACTION CENTER & WARNING -->
+    <section class="action-center">
+        <a href="https://wa.me/923457118486" class="whatsapp-btn" target="_blank">
+            Establish Secure Connection
+        </a>
+
+        <!-- Hacker Terminal Warning -->
+        <div class="terminal-warning">
+            <div class="terminal-text">
+                > root@bilal-sys: executing <span>security_protocol.sh</span>...<br>
+                > ACCESS LEVEL: <span>STRICTLY PROFESSIONAL</span><br>
+                > <br>
+                > <b>WARNING:</b> This communication channel is highly monitored.<br>
+                > Messages strictly related to project inquiries, development contracts, or urgent professional matters are permitted.<br>
+                > Casual talk, spamming, or irrelevant data packets will trigger an automatic <b>PERMANENT FIREWALL BLOCK</b>.<br>
+                > <br>
+                > Do you wish to proceed? [Y/N]: <span>Awaiting Input...</span>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        > System Architect: BILAL | Build V.2026.1.0 | End of Line.
+    </footer>
+
+    <!-- JAVASCRIPT FOR ADVANCED EFFECTS -->
+    <script>
+        // 1. Dynamic Typing Effect for Hero
+        const texts = [
+            "Advanced Web Developer.",
+            "11th Grade Science Scholar.",
+            "UI/UX Innovator.",
+            "System Architect."
+        ];
+        let count = 0;
+        let index = 0;
+        let currentText = "";
+        let letter = "";
+
+        (function type() {
+            if (count === texts.length) { count = 0; }
+            currentText = texts[count];
+            letter = currentText.slice(0, ++index);
+            
+            document.getElementById('typewriter').textContent = letter;
+            
+            if (letter.length === currentText.length) {
+                count++;
+                index = 0;
+                setTimeout(type, 2000); // Pause before next word
+            } else {
+                setTimeout(type, 100); // Typing speed
+            }
+        }());
+
+        // 2. PRO EFFECT: Mouse Tracking Glow for Cards
+        document.getElementById("cards-wrapper").onmousemove = e => {
+            for(const card of document.getElementsByClassName("glow-card")) {
+                const rect = card.getBoundingClientRect(),
+                      x = e.clientX - rect.left,
+                      y = e.clientY - rect.top;
+
+                card.style.setProperty("--mouse-x", `${x}px`);
+                card.style.setProperty("--mouse-y", `${y}px`);
+            }
+        };
+    </script>
+</body>
+</html>
